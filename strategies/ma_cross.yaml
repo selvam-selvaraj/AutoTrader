@@ -1,0 +1,28 @@
+name: "MA Cross"
+description: "Buy when SMA(20) crosses above SMA(50); exit at TP or SL"
+enabled: false
+timeframe: "5m"
+stocks: []            # empty = use global watchlist from settings.yaml
+
+entry:
+  side: "BUY"
+  conditions:
+    - type: "cross"
+      fast:
+        indicator: "SMA"
+        period: 20
+      slow:
+        indicator: "SMA"
+        period: 50
+      direction: "above"
+
+exit:
+  take_profit_pct: 2.0
+  stop_loss_pct: 1.0
+  trailing_stop_pct: null
+  conditions: []
+
+risk:
+  max_position_value: 10000
+  max_concurrent_per_symbol: 1
+  profit_loss_ratio: 2.0

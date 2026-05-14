@@ -1,0 +1,9 @@
+ib_insync
+pandas
+pandas-ta
+fastapi
+uvicorn
+websockets
+pyyaml
+aiofiles
+python-multipart

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTrade Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <div id="status-dot"></div>
+  <h1>AutoTrade</h1>
+  <span id="status-text">Connecting...</span>
+  <div id="pnl-summary">
+    <div class="pnl-item">
+      <div class="label">Unrealized P&L</div>
+      <div class="value" id="unrealized-pnl">—</div>
+    </div>
+    <div class="pnl-item">
+      <div class="label">Realized P&L</div>
+      <div class="value" id="realized-pnl">—</div>
+    </div>
+    <div class="pnl-item">
+      <div class="label">Open Positions</div>
+      <div class="value" id="open-count">0</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="switchTab('dashboard', this)">Dashboard</button>
+  <button onclick="switchTab('strategies', this)">Strategies</button>
+  <button onclick="switchTab('performance', this)">Performance</button>
+  <button onclick="switchTab('trades', this)">Trade History</button>
+</nav>
+
+<main>
+
+  <!-- DASHBOARD TAB -->
+  <div id="tab-dashboard" class="tab active">
+    <div class="grid grid-2" style="margin-bottom:16px">
+
+      <div class="card">
+        <h3>Live Prices</h3>
+        <table>
+          <thead>
+            <tr><th>Symbol</th><th>Price</th><th>Change</th><th>Positions</th></tr>
+          </thead>
+          <tbody id="prices-tbody">
+            <tr><td colspan="4" class="empty-state">Waiting for data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Open Positions</h3>
+        <table>
+          <thead>
+            <tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>Current</th><th>P&L</th></tr>
+          </thead>
+          <tbody id="positions-tbody">
+            <tr><td colspan="6" class="empty-state">No open positions</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h3>Signals Log</h3>
+      <div id="signals-log">
+        <div class="empty-state">No signals yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRATEGIES TAB -->
+  <div id="tab-strategies" class="tab">
+    <div class="card">
+      <h3>Strategy List</h3>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Timeframe</th><th>Side</th><th>Take Profit</th><th>Stop Loss</th><th>Max Position</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="strategies-tbody">
+          <tr><td colspan="8" class="empty-state">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PERFORMANCE TAB -->
+  <div id="tab-performance" class="tab">
+    <div class="stat-grid" id="perf-stats"></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Equity Curve (Realized P&L)</h3>
+        <div id="chart-container">
+          <canvas id="pnl-chart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Per-Strategy Performance</h3>
+        <table>
+          <thead>
+            <tr><th>Strategy</th><th>Trades</th><th>Win Rate</th><th>Total P&L</th><th>Avg Win</th><th>Avg Loss</th></tr>
+          </thead>
+          <tbody id="strategy-perf-tbody">
+            <tr><td colspan="6" class="empty-state">No closed trades yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRADE HISTORY TAB -->
+  <div id="tab-trades" class="tab">
+    <div class="card">
+      <h3>Closed Trades</h3>
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Symbol</th><th>Strategy</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>P&L</th><th>Reason</th></tr>
+        </thead>
+        <tbody id="trades-tbody">
+          <tr><td colspan="9" class="empty-state">No trades yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

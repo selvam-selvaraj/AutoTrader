@@ -1,0 +1,35 @@
+ibkr:
+  host: "127.0.0.1"
+  port: 4002          # 7497 = paper trading, 7496 = live trading
+  client_id: 2
+  account: "DUP832243"
+
+app:
+  host: "127.0.0.1"
+  port: 8080
+
+trading:
+  mode: "paper"       # paper or live
+  currency: "USD"
+  scan_interval: 60   # seconds between strategy scans
+
+stocks:
+  watchlist:
+    - symbol: "AAPL"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "MSFT"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "GOOGL"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "TSLA"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "AMZN"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "NVDA"
+      exchange: "SMART"
+      currency: "USD"

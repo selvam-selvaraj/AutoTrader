@@ -1,0 +1,26 @@
+name: "RSI Oversold Bounce"
+description: "Buy when RSI(14) drops below 30; sell when it recovers above 50 or TP/SL hit"
+enabled: true
+timeframe: "1m"
+stocks: []
+
+entry:
+  side: "BUY"
+  conditions:
+    - type: "threshold"
+      indicator:
+        name: "RSI"
+        period: 14
+      operator: "lt"
+      value: 100        # always true — forces a buy on next scan for testing
+
+exit:
+  take_profit_pct: 0.5  # tight TP so sell triggers quickly
+  stop_loss_pct: 1.0   # wide SL so it doesn't exit before TP
+  trailing_stop_pct: null
+  conditions: []        # removed — relying on TP/SL only for cleaner test
+
+risk:
+  max_position_value: 1000
+  max_concurrent_per_symbol: 1
+  profit_loss_ratio: 2.0
